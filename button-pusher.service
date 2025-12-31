@@ -1,0 +1,5 @@
+[Service]
+ExecStart=/shared/scripts/raspberry_button_pusher/button-pusher.sh
+Restart=always
+[Install]
+WantedBy=multi-user.target
