@@ -20,6 +20,7 @@ app = Flask(__name__)
 
 @app.route("/press")
 def press():
+    global is_currently_pressed
     move_servo(0)
     time.sleep(1)
     move_servo(90)
@@ -28,6 +29,7 @@ def press():
 
 @app.route("/on")
 def turn_on():
+    global is_currently_pressed
     if not is_currently_pressed:
         return press()
     else:
@@ -35,6 +37,7 @@ def turn_on():
 
 @app.route("/off")
 def turn_off():
+    global is_currently_pressed
     if is_currently_pressed:
         return press()
     else:
@@ -42,10 +45,11 @@ def turn_off():
 
 @app.route("/state")
 def get_state():
-   return {
-     True: "On",
-     False: "Off"
-   }[is_currently_pressed]
+    global is_currently_pressed
+    return {
+      True: "On",
+      False: "Off"
+    }[is_currently_pressed]
 
 move_servo(90)
 app.run(host="0.0.0.0", port=80)
